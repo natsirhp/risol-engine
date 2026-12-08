@@ -1,0 +1,278 @@
+{
+  "format": "flowdraft-model",
+  "version": 1,
+  "units": "SI",
+  "components": [
+    {
+      "id": "propane",
+      "name": "Propane",
+      "cas": "74-98-6"
+    },
+    {
+      "id": "butane",
+      "name": "Butane",
+      "cas": "106-97-8"
+    },
+    {
+      "id": "pentane",
+      "name": "Pentane",
+      "cas": "109-66-0"
+    }
+  ],
+  "blocks": [
+    {
+      "id": "2",
+      "tag": "Feed",
+      "kind": "source",
+      "params": {},
+      "ports": [
+        {
+          "id": "out",
+          "direction": "outlet",
+          "kind": "material",
+          "label": "Feed"
+        }
+      ]
+    },
+    {
+      "id": "3",
+      "tag": "P-101",
+      "kind": "pump",
+      "params": {
+        "efficiency": {
+          "value": 0.75,
+          "unit": "-",
+          "spec": true
+        },
+        "outlet_pressure": {
+          "value": 2101325.0,
+          "unit": "Pa",
+          "spec": true
+        }
+      },
+      "ports": [
+        {
+          "id": "suction",
+          "direction": "inlet",
+          "kind": "material",
+          "label": "Suction"
+        },
+        {
+          "id": "discharge",
+          "direction": "outlet",
+          "kind": "material",
+          "label": "Discharge"
+        }
+      ]
+    },
+    {
+      "id": "4",
+      "tag": "E-101",
+      "kind": "heater",
+      "params": {
+        "duty": {
+          "value": null,
+          "unit": "W",
+          "spec": false
+        },
+        "outlet_temperature": {
+          "value": 333.15,
+          "unit": "K",
+          "spec": true
+        },
+        "pressure_drop": {
+          "value": null,
+          "unit": "Pa",
+          "spec": true
+        }
+      },
+      "ports": [
+        {
+          "id": "inlet",
+          "direction": "inlet",
+          "kind": "material",
+          "label": "Inlet"
+        },
+        {
+          "id": "outlet",
+          "direction": "outlet",
+          "kind": "material",
+          "label": "Outlet"
+        },
+        {
+          "id": "stack",
+          "direction": "bidirectional",
+          "kind": "any",
+          "label": "Stack"
+        }
+      ]
+    },
+    {
+      "id": "5",
+      "tag": "V-101",
+      "kind": "flash",
+      "params": {
+        "duty": {
+          "value": 0.0,
+          "unit": "W",
+          "spec": true
+        },
+        "pressure": {
+          "value": 500000.0,
+          "unit": "Pa",
+          "spec": true
+        },
+        "temperature": {
+          "value": null,
+          "unit": "K",
+          "spec": true
+        }
+      },
+      "ports": [
+        {
+          "id": "vapour",
+          "direction": "outlet",
+          "kind": "material",
+          "label": "Vapour"
+        },
+        {
+          "id": "liquid",
+          "direction": "outlet",
+          "kind": "material",
+          "label": "Liquid"
+        },
+        {
+          "id": "feed",
+          "direction": "inlet",
+          "kind": "material",
+          "label": "Feed"
+        },
+        {
+          "id": "p3",
+          "direction": "bidirectional",
+          "kind": "any"
+        },
+        {
+          "id": "p4",
+          "direction": "bidirectional",
+          "kind": "any"
+        },
+        {
+          "id": "p5",
+          "direction": "bidirectional",
+          "kind": "any"
+        }
+      ]
+    },
+    {
+      "id": "6",
+      "tag": "Vapour",
+      "kind": "sink",
+      "params": {},
+      "ports": [
+        {
+          "id": "in",
+          "direction": "inlet",
+          "kind": "material",
+          "label": "Product"
+        }
+      ]
+    },
+    {
+      "id": "7",
+      "tag": "Liquid",
+      "kind": "sink",
+      "params": {},
+      "ports": [
+        {
+          "id": "in",
+          "direction": "inlet",
+          "kind": "material",
+          "label": "Product"
+        }
+      ]
+    }
+  ],
+  "streams": [
+    {
+      "id": "8",
+      "name": "1",
+      "role": "material",
+      "from": {
+        "block": "2",
+        "port": "out"
+      },
+      "to": {
+        "block": "3",
+        "port": "suction"
+      },
+      "specs": {
+        "T": 288.15,
+        "P": 1000000.0,
+        "flow_mass": 0.5555555555555556,
+        "composition": {
+          "butane": 0.35,
+          "pentane": 0.25,
+          "propane": 0.4
+        },
+        "basis": "mole"
+      }
+    },
+    {
+      "id": "9",
+      "name": "2",
+      "role": "material",
+      "from": {
+        "block": "3",
+        "port": "discharge"
+      },
+      "to": {
+        "block": "4",
+        "port": "inlet"
+      },
+      "specs": {}
+    },
+    {
+      "id": "10",
+      "name": "3",
+      "role": "material",
+      "from": {
+        "block": "4",
+        "port": "outlet"
+      },
+      "to": {
+        "block": "5",
+        "port": "feed"
+      },
+      "specs": {}
+    },
+    {
+      "id": "11",
+      "name": "4",
+      "role": "material",
+      "from": {
+        "block": "5",
+        "port": "vapour"
+      },
+      "to": {
+        "block": "6",
+        "port": "in"
+      },
+      "specs": {}
+    },
+    {
+      "id": "12",
+      "name": "5",
+      "role": "material",
+      "from": {
+        "block": "5",
+        "port": "liquid"
+      },
+      "to": {
+        "block": "7",
+        "port": "in"
+      },
+      "specs": {}
+    }
+  ]
+}

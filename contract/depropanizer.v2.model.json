@@ -1,0 +1,238 @@
+{
+  "format": "risol-model",
+  "version": 2,
+  "components": [
+    {
+      "id": "ethane",
+      "name": "Ethane"
+    },
+    {
+      "id": "propane",
+      "name": "Propane"
+    },
+    {
+      "id": "butane",
+      "name": "Butane"
+    },
+    {
+      "id": "pentane",
+      "name": "Pentane"
+    }
+  ],
+  "environment": {
+    "id": "env-1",
+    "name": "Environment 1",
+    "propertyPackage": "Peng-Robinson",
+    "packageMode": "predefined",
+    "options": {
+      "checkFreezeOut": false,
+      "freezeOutDelta_K": 5.0,
+      "phaseTolerancePct": 0.1,
+      "emulsionEnabled": false
+    }
+  },
+  "unitSet": "SI",
+  "solverOptions": {
+    "maxIterations": 100,
+    "tolerance": 1e-06,
+    "recycleAcceleration": "wegstein",
+    "timeoutSeconds": 600
+  },
+  "blocks": [
+    {
+      "id": "1",
+      "tag": "Feed",
+      "unitOp": "source",
+      "params": {},
+      "ports": [
+        {
+          "id": "out",
+          "direction": "outlet",
+          "kind": "material",
+          "role": "",
+          "multi": false,
+          "required": true
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "tag": "T-101",
+      "unitOp": "column",
+      "params": {},
+      "ports": [
+        {
+          "id": "feed",
+          "direction": "inlet",
+          "kind": "material",
+          "role": "",
+          "multi": false,
+          "required": true
+        },
+        {
+          "id": "overhead",
+          "direction": "outlet",
+          "kind": "material",
+          "role": "",
+          "multi": false,
+          "required": true
+        },
+        {
+          "id": "bottoms",
+          "direction": "outlet",
+          "kind": "material",
+          "role": "",
+          "multi": false,
+          "required": true
+        }
+      ],
+      "column": {
+        "stages": 20,
+        "condenser": "total",
+        "reboiler": true,
+        "pressure": {
+          "condenser": 1600000.0,
+          "stage_drop": 1000.0
+        },
+        "feeds": [
+          {
+            "stage": 10
+          }
+        ],
+        "specs": [
+          {
+            "kind": "overhead_purity",
+            "component": "propane",
+            "value": 0.92
+          },
+          {
+            "kind": "reflux_ratio",
+            "value": 2.5
+          }
+        ]
+      }
+    },
+    {
+      "id": "3",
+      "tag": "Overhead",
+      "unitOp": "sink",
+      "params": {},
+      "ports": [
+        {
+          "id": "in",
+          "direction": "inlet",
+          "kind": "material",
+          "role": "",
+          "multi": false,
+          "required": true
+        }
+      ]
+    },
+    {
+      "id": "4",
+      "tag": "Bottoms",
+      "unitOp": "sink",
+      "params": {},
+      "ports": [
+        {
+          "id": "in",
+          "direction": "inlet",
+          "kind": "material",
+          "role": "",
+          "multi": false,
+          "required": true
+        }
+      ]
+    }
+  ],
+  "streams": [
+    {
+      "id": "1",
+      "name": "Feed",
+      "role": "material",
+      "from": {
+        "block": "1",
+        "port": "out"
+      },
+      "to": {
+        "block": "2",
+        "port": "feed"
+      },
+      "spec": {
+        "temperature": {
+          "value": 350.0,
+          "siValue": 350.0,
+          "unit": "K",
+          "state": "user_specified"
+        },
+        "pressure": {
+          "value": 1700000.0,
+          "siValue": 1700000.0,
+          "unit": "Pa",
+          "state": "user_specified"
+        },
+        "molarFlow": {
+          "value": 100.0,
+          "siValue": 100.0,
+          "unit": "mol/s",
+          "state": "user_specified"
+        },
+        "composition": {
+          "ethane": {
+            "value": 0.02,
+            "siValue": 0.02,
+            "unit": "-",
+            "state": "user_specified"
+          },
+          "propane": {
+            "value": 0.38,
+            "siValue": 0.38,
+            "unit": "-",
+            "state": "user_specified"
+          },
+          "butane": {
+            "value": 0.35,
+            "siValue": 0.35,
+            "unit": "-",
+            "state": "user_specified"
+          },
+          "pentane": {
+            "value": 0.25,
+            "siValue": 0.25,
+            "unit": "-",
+            "state": "user_specified"
+          }
+        },
+        "basis": "mole"
+      }
+    },
+    {
+      "id": "2",
+      "name": "Propane",
+      "role": "material",
+      "from": {
+        "block": "2",
+        "port": "overhead"
+      },
+      "to": {
+        "block": "3",
+        "port": "in"
+      },
+      "spec": {}
+    },
+    {
+      "id": "3",
+      "name": "C4+",
+      "role": "material",
+      "from": {
+        "block": "2",
+        "port": "bottoms"
+      },
+      "to": {
+        "block": "4",
+        "port": "in"
+      },
+      "spec": {}
+    }
+  ]
+}

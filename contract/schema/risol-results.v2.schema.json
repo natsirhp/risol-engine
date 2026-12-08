@@ -1,0 +1,72 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://risol.invalid/schema/risol-results.v2.schema.json",
+  "title": "risol-results v2 (round 3d contract)",
+  "type": "object",
+  "required": ["format", "version", "run", "streams", "blocks"],
+  "properties": {
+    "format": { "const": "risol-results" },
+    "version": { "const": 2 },
+    "unitSet": { "type": "string" },
+    "run": {
+      "type": "object",
+      "required": ["converged", "iterations", "wallTimeMs", "warnings"],
+      "properties": {
+        "converged": { "type": "boolean" },
+        "iterations": { "type": "integer", "minimum": 0 },
+        "wallTimeMs": { "type": "integer", "minimum": 0 },
+        "aborted": { "type": "boolean" },
+        "warnings": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["code", "object", "message", "severity"],
+            "properties": { "code": { "type": "string" }, "object": { "type": "string" }, "message": { "type": "string" }, "severity": { "enum": ["info", "warning", "error"] } }
+          }
+        }
+      }
+    },
+    "streams": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["status", "messages"],
+        "properties": {
+          "temperature": { "$ref": "#/definitions/unitValue" },
+          "pressure": { "$ref": "#/definitions/unitValue" },
+          "molarFlow": { "$ref": "#/definitions/unitValue" },
+          "massFlow": { "$ref": "#/definitions/unitValue" },
+          "vapourFraction": { "$ref": "#/definitions/unitValue" },
+          "composition": { "type": "object", "additionalProperties": { "$ref": "#/definitions/unitValue" } },
+          "status": { "enum": ["solved", "approximate", "failed", "empty"] },
+          "messages": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    },
+    "blocks": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["status", "messages"],
+        "properties": {
+          "duty": { "$ref": "#/definitions/unitValue" },
+          "power": { "$ref": "#/definitions/unitValue" },
+          "status": { "enum": ["solved", "approximate", "failed", "skipped"] },
+          "messages": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    }
+  },
+  "definitions": {
+    "unitValue": {
+      "type": "object",
+      "required": ["value", "siValue", "unit", "state"],
+      "properties": {
+        "value": { "type": "number" },
+        "siValue": { "type": "number" },
+        "unit": { "type": "string" },
+        "state": { "enum": ["empty", "user_specified", "calculated_overwritable", "calculated_locked", "solver_driven", "failed", "extrapolated", "out_of_range"] }
+      }
+    }
+  }
+}

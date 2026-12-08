@@ -1,0 +1,135 @@
+{
+  "format": "flowdraft-results",
+  "version": 1,
+  "status": "converged",
+  "messages": [],
+  "streams": {
+    "8": {
+      "T": 288.15,
+      "P": 1000000.0,
+      "flow_molar": 9.917409460304555,
+      "flow_mass": 0.5555555555555557,
+      "vapour_fraction": 0.0,
+      "composition": {
+        "propane": 0.4,
+        "butane": 0.35,
+        "pentane": 0.25
+      },
+      "enthalpy_molar": -21833.57065250997,
+      "enthalpy_flow": -216532.46014143026,
+      "entropy_molar": -73.3624971959153,
+      "molecular_weight": 56.018213,
+      "phases": "liquid",
+      "density_liquid": 564.0592744267069,
+      "status": "solved"
+    },
+    "9": {
+      "T": 288.9282313555253,
+      "P": 2101325.0,
+      "flow_molar": 9.917409460304555,
+      "flow_mass": 0.5555555555555557,
+      "vapour_fraction": 0.0,
+      "composition": {
+        "propane": 0.4,
+        "butane": 0.35,
+        "pentane": 0.25
+      },
+      "enthalpy_molar": -21687.736668437385,
+      "enthalpy_flow": -215086.1648081549,
+      "entropy_molar": -73.23564589478923,
+      "molecular_weight": 56.018213,
+      "phases": "liquid",
+      "density_liquid": 565.5310251797167,
+      "status": "solved"
+    },
+    "10": {
+      "T": 333.15,
+      "P": 2101325.0,
+      "flow_molar": 9.917409460304555,
+      "flow_mass": 0.5555555555555557,
+      "vapour_fraction": 0.0,
+      "composition": {
+        "propane": 0.4,
+        "butane": 0.35,
+        "pentane": 0.25
+      },
+      "enthalpy_molar": -15416.32224706264,
+      "enthalpy_flow": -152889.9800961226,
+      "entropy_molar": -53.07520202871354,
+      "molecular_weight": 56.018213,
+      "phases": "liquid",
+      "density_liquid": 503.7333862881683,
+      "status": "solved"
+    },
+    "11": {
+      "T": 305.9153877825273,
+      "P": 500000.0,
+      "flow_molar": 2.3233047536646243,
+      "flow_mass": 0.11533324639110418,
+      "vapour_fraction": 1.0,
+      "composition": {
+        "propane": 0.6763888010020592,
+        "butane": 0.25181074571954937,
+        "pentane": 0.07180045327839138
+      },
+      "enthalpy_molar": -57.227395872945195,
+      "enthalpy_flow": -132.95668087146086,
+      "entropy_molar": -5.970296989585951,
+      "molecular_weight": 49.641893173586155,
+      "phases": "vapour",
+      "density_vapour": 10.848458542240587,
+      "status": "solved"
+    },
+    "12": {
+      "T": 305.9153877825273,
+      "P": 500000.0,
+      "flow_molar": 7.59410470663993,
+      "flow_mass": 0.4402223091644514,
+      "vapour_fraction": 0.0,
+      "composition": {
+        "propane": 0.3154429073559788,
+        "butane": 0.38003955963750335,
+        "pentane": 0.3045175330065178
+      },
+      "enthalpy_molar": -20115.211643268707,
+      "enthalpy_flow": -152757.0234152052,
+      "entropy_molar": -65.88529507876407,
+      "molecular_weight": 57.96895436265733,
+      "phases": "liquid",
+      "density_liquid": 549.4436055355294,
+      "status": "solved"
+    }
+  },
+  "blocks": {
+    "2": {
+      "status": "solved"
+    },
+    "3": {
+      "power": 1446.295333279375,
+      "hydraulic_power": 1084.7214999595312,
+      "efficiency": 0.75,
+      "outlet_temperature": 288.9282313555253,
+      "status": "solved"
+    },
+    "4": {
+      "duty": 62196.18471203229,
+      "outlet_temperature": 333.15,
+      "status": "solved"
+    },
+    "5": {
+      "duty": 4.5925844460725784e-08,
+      "temperature": 305.9153877825273,
+      "pressure": 500000.0,
+      "vapour_fraction": 0.23426528499845542,
+      "status": "solved"
+    },
+    "7": {
+      "molar_flow_in": 7.59410470663993,
+      "status": "solved"
+    },
+    "6": {
+      "molar_flow_in": 2.3233047536646243,
+      "status": "solved"
+    }
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://risol.invalid/schema/flowdraft-results.v1.schema.json",
+  "title": "flowdraft-results v1 (what `flowdraft --apply-results` imports today)",
+  "type": "object",
+  "required": ["format", "version", "status", "streams", "blocks"],
+  "properties": {
+    "format": { "const": "flowdraft-results" },
+    "version": { "const": 1 },
+    "status": { "enum": ["converged", "warning", "error"] },
+    "messages": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["text"],
+        "properties": { "level": { "enum": ["info", "warning", "error"] }, "text": { "type": "string" }, "target": { "type": "string" } }
+      }
+    },
+    "streams": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "T": { "type": "number" },
+          "P": { "type": "number" },
+          "flow_molar": { "type": "number" },
+          "flow_mass": { "type": "number" },
+          "vapour_fraction": { "type": "number", "minimum": 0, "maximum": 1 },
+          "composition": { "type": "object", "additionalProperties": { "type": "number" } },
+          "status": { "enum": ["solved", "approximate", "failed", "empty"] }
+        }
+      }
+    },
+    "blocks": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": { "duty": { "type": "number" }, "power": { "type": "number" }, "status": { "type": "string" } }
+      }
+    }
+  }
+}

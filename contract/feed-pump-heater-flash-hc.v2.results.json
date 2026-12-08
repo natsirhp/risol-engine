@@ -1,0 +1,537 @@
+{
+  "format": "risol-results",
+  "version": 2,
+  "unitSet": "SI",
+  "run": {
+    "converged": true,
+    "iterations": 0,
+    "wallTimeMs": 0,
+    "aborted": false,
+    "warnings": []
+  },
+  "streams": {
+    "8": {
+      "temperature": {
+        "value": 288.15,
+        "siValue": 288.15,
+        "unit": "K",
+        "state": "calculated_locked"
+      },
+      "pressure": {
+        "value": 1000000.0,
+        "siValue": 1000000.0,
+        "unit": "Pa",
+        "state": "calculated_locked"
+      },
+      "molarFlow": {
+        "value": 9.917409460304555,
+        "siValue": 9.917409460304555,
+        "unit": "mol/s",
+        "state": "calculated_locked"
+      },
+      "massFlow": {
+        "value": 0.5555555555555557,
+        "siValue": 0.5555555555555557,
+        "unit": "kg/s",
+        "state": "calculated_locked"
+      },
+      "vapourFraction": {
+        "value": 0.0,
+        "siValue": 0.0,
+        "unit": "-",
+        "state": "calculated_locked"
+      },
+      "composition": {
+        "propane": {
+          "value": 0.4,
+          "siValue": 0.4,
+          "unit": "-",
+          "state": "calculated_locked"
+        },
+        "butane": {
+          "value": 0.35,
+          "siValue": 0.35,
+          "unit": "-",
+          "state": "calculated_locked"
+        },
+        "pentane": {
+          "value": 0.25,
+          "siValue": 0.25,
+          "unit": "-",
+          "state": "calculated_locked"
+        }
+      },
+      "enthalpy_molar": {
+        "value": -21833.57065250997,
+        "siValue": -21833.57065250997,
+        "unit": "J/mol",
+        "state": "calculated_locked"
+      },
+      "enthalpy_flow": {
+        "value": -216532.46014143026,
+        "siValue": -216532.46014143026,
+        "unit": "W",
+        "state": "calculated_locked"
+      },
+      "entropy_molar": {
+        "value": -73.3624971959153,
+        "siValue": -73.3624971959153,
+        "unit": "J/(mol·K)",
+        "state": "calculated_locked"
+      },
+      "molecular_weight": {
+        "value": 56018.213,
+        "siValue": 56.018213,
+        "unit": "kg/kmol",
+        "state": "calculated_locked"
+      },
+      "phases": "liquid",
+      "density_liquid": {
+        "value": 564.0592744267069,
+        "siValue": 564.0592744267069,
+        "unit": "kg/m³",
+        "state": "calculated_locked"
+      },
+      "status": "solved",
+      "messages": []
+    },
+    "9": {
+      "temperature": {
+        "value": 288.9282313555253,
+        "siValue": 288.9282313555253,
+        "unit": "K",
+        "state": "calculated_locked"
+      },
+      "pressure": {
+        "value": 2101325.0,
+        "siValue": 2101325.0,
+        "unit": "Pa",
+        "state": "calculated_locked"
+      },
+      "molarFlow": {
+        "value": 9.917409460304555,
+        "siValue": 9.917409460304555,
+        "unit": "mol/s",
+        "state": "calculated_locked"
+      },
+      "massFlow": {
+        "value": 0.5555555555555557,
+        "siValue": 0.5555555555555557,
+        "unit": "kg/s",
+        "state": "calculated_locked"
+      },
+      "vapourFraction": {
+        "value": 0.0,
+        "siValue": 0.0,
+        "unit": "-",
+        "state": "calculated_locked"
+      },
+      "composition": {
+        "propane": {
+          "value": 0.4,
+          "siValue": 0.4,
+          "unit": "-",
+          "state": "calculated_locked"
+        },
+        "butane": {
+          "value": 0.35,
+          "siValue": 0.35,
+          "unit": "-",
+          "state": "calculated_locked"
+        },
+        "pentane": {
+          "value": 0.25,
+          "siValue": 0.25,
+          "unit": "-",
+          "state": "calculated_locked"
+        }
+      },
+      "enthalpy_molar": {
+        "value": -21687.736668437385,
+        "siValue": -21687.736668437385,
+        "unit": "J/mol",
+        "state": "calculated_locked"
+      },
+      "enthalpy_flow": {
+        "value": -215086.1648081549,
+        "siValue": -215086.1648081549,
+        "unit": "W",
+        "state": "calculated_locked"
+      },
+      "entropy_molar": {
+        "value": -73.23564589478923,
+        "siValue": -73.23564589478923,
+        "unit": "J/(mol·K)",
+        "state": "calculated_locked"
+      },
+      "molecular_weight": {
+        "value": 56018.213,
+        "siValue": 56.018213,
+        "unit": "kg/kmol",
+        "state": "calculated_locked"
+      },
+      "phases": "liquid",
+      "density_liquid": {
+        "value": 565.5310251797167,
+        "siValue": 565.5310251797167,
+        "unit": "kg/m³",
+        "state": "calculated_locked"
+      },
+      "status": "solved",
+      "messages": []
+    },
+    "10": {
+      "temperature": {
+        "value": 333.15,
+        "siValue": 333.15,
+        "unit": "K",
+        "state": "calculated_locked"
+      },
+      "pressure": {
+        "value": 2101325.0,
+        "siValue": 2101325.0,
+        "unit": "Pa",
+        "state": "calculated_locked"
+      },
+      "molarFlow": {
+        "value": 9.917409460304555,
+        "siValue": 9.917409460304555,
+        "unit": "mol/s",
+        "state": "calculated_locked"
+      },
+      "massFlow": {
+        "value": 0.5555555555555557,
+        "siValue": 0.5555555555555557,
+        "unit": "kg/s",
+        "state": "calculated_locked"
+      },
+      "vapourFraction": {
+        "value": 0.0,
+        "siValue": 0.0,
+        "unit": "-",
+        "state": "calculated_locked"
+      },
+      "composition": {
+        "propane": {
+          "value": 0.4,
+          "siValue": 0.4,
+          "unit": "-",
+          "state": "calculated_locked"
+        },
+        "butane": {
+          "value": 0.35,
+          "siValue": 0.35,
+          "unit": "-",
+          "state": "calculated_locked"
+        },
+        "pentane": {
+          "value": 0.25,
+          "siValue": 0.25,
+          "unit": "-",
+          "state": "calculated_locked"
+        }
+      },
+      "enthalpy_molar": {
+        "value": -15416.32224706264,
+        "siValue": -15416.32224706264,
+        "unit": "J/mol",
+        "state": "calculated_locked"
+      },
+      "enthalpy_flow": {
+        "value": -152889.9800961226,
+        "siValue": -152889.9800961226,
+        "unit": "W",
+        "state": "calculated_locked"
+      },
+      "entropy_molar": {
+        "value": -53.07520202871354,
+        "siValue": -53.07520202871354,
+        "unit": "J/(mol·K)",
+        "state": "calculated_locked"
+      },
+      "molecular_weight": {
+        "value": 56018.213,
+        "siValue": 56.018213,
+        "unit": "kg/kmol",
+        "state": "calculated_locked"
+      },
+      "phases": "liquid",
+      "density_liquid": {
+        "value": 503.7333862881683,
+        "siValue": 503.7333862881683,
+        "unit": "kg/m³",
+        "state": "calculated_locked"
+      },
+      "status": "solved",
+      "messages": []
+    },
+    "11": {
+      "temperature": {
+        "value": 305.9153877825273,
+        "siValue": 305.9153877825273,
+        "unit": "K",
+        "state": "calculated_locked"
+      },
+      "pressure": {
+        "value": 500000.0,
+        "siValue": 500000.0,
+        "unit": "Pa",
+        "state": "calculated_locked"
+      },
+      "molarFlow": {
+        "value": 2.3233047536646243,
+        "siValue": 2.3233047536646243,
+        "unit": "mol/s",
+        "state": "calculated_locked"
+      },
+      "massFlow": {
+        "value": 0.11533324639110418,
+        "siValue": 0.11533324639110418,
+        "unit": "kg/s",
+        "state": "calculated_locked"
+      },
+      "vapourFraction": {
+        "value": 1.0,
+        "siValue": 1.0,
+        "unit": "-",
+        "state": "calculated_locked"
+      },
+      "composition": {
+        "propane": {
+          "value": 0.6763888010020592,
+          "siValue": 0.6763888010020592,
+          "unit": "-",
+          "state": "calculated_locked"
+        },
+        "butane": {
+          "value": 0.25181074571954937,
+          "siValue": 0.25181074571954937,
+          "unit": "-",
+          "state": "calculated_locked"
+        },
+        "pentane": {
+          "value": 0.07180045327839138,
+          "siValue": 0.07180045327839138,
+          "unit": "-",
+          "state": "calculated_locked"
+        }
+      },
+      "enthalpy_molar": {
+        "value": -57.227395872945195,
+        "siValue": -57.227395872945195,
+        "unit": "J/mol",
+        "state": "calculated_locked"
+      },
+      "enthalpy_flow": {
+        "value": -132.95668087146086,
+        "siValue": -132.95668087146086,
+        "unit": "W",
+        "state": "calculated_locked"
+      },
+      "entropy_molar": {
+        "value": -5.970296989585951,
+        "siValue": -5.970296989585951,
+        "unit": "J/(mol·K)",
+        "state": "calculated_locked"
+      },
+      "molecular_weight": {
+        "value": 49641.893173586155,
+        "siValue": 49.641893173586155,
+        "unit": "kg/kmol",
+        "state": "calculated_locked"
+      },
+      "phases": "vapour",
+      "density_vapour": {
+        "value": 10.848458542240587,
+        "siValue": 10.848458542240587,
+        "unit": "kg/m³",
+        "state": "calculated_locked"
+      },
+      "status": "solved",
+      "messages": []
+    },
+    "12": {
+      "temperature": {
+        "value": 305.9153877825273,
+        "siValue": 305.9153877825273,
+        "unit": "K",
+        "state": "calculated_locked"
+      },
+      "pressure": {
+        "value": 500000.0,
+        "siValue": 500000.0,
+        "unit": "Pa",
+        "state": "calculated_locked"
+      },
+      "molarFlow": {
+        "value": 7.59410470663993,
+        "siValue": 7.59410470663993,
+        "unit": "mol/s",
+        "state": "calculated_locked"
+      },
+      "massFlow": {
+        "value": 0.4402223091644514,
+        "siValue": 0.4402223091644514,
+        "unit": "kg/s",
+        "state": "calculated_locked"
+      },
+      "vapourFraction": {
+        "value": 0.0,
+        "siValue": 0.0,
+        "unit": "-",
+        "state": "calculated_locked"
+      },
+      "composition": {
+        "propane": {
+          "value": 0.3154429073559788,
+          "siValue": 0.3154429073559788,
+          "unit": "-",
+          "state": "calculated_locked"
+        },
+        "butane": {
+          "value": 0.38003955963750335,
+          "siValue": 0.38003955963750335,
+          "unit": "-",
+          "state": "calculated_locked"
+        },
+        "pentane": {
+          "value": 0.3045175330065178,
+          "siValue": 0.3045175330065178,
+          "unit": "-",
+          "state": "calculated_locked"
+        }
+      },
+      "enthalpy_molar": {
+        "value": -20115.211643268707,
+        "siValue": -20115.211643268707,
+        "unit": "J/mol",
+        "state": "calculated_locked"
+      },
+      "enthalpy_flow": {
+        "value": -152757.0234152052,
+        "siValue": -152757.0234152052,
+        "unit": "W",
+        "state": "calculated_locked"
+      },
+      "entropy_molar": {
+        "value": -65.88529507876407,
+        "siValue": -65.88529507876407,
+        "unit": "J/(mol·K)",
+        "state": "calculated_locked"
+      },
+      "molecular_weight": {
+        "value": 57968.95436265733,
+        "siValue": 57.96895436265733,
+        "unit": "kg/kmol",
+        "state": "calculated_locked"
+      },
+      "phases": "liquid",
+      "density_liquid": {
+        "value": 549.4436055355294,
+        "siValue": 549.4436055355294,
+        "unit": "kg/m³",
+        "state": "calculated_locked"
+      },
+      "status": "solved",
+      "messages": []
+    }
+  },
+  "blocks": {
+    "2": {
+      "status": "solved",
+      "messages": []
+    },
+    "3": {
+      "power": {
+        "value": 1446.295333279375,
+        "siValue": 1446.295333279375,
+        "unit": "W",
+        "state": "calculated_locked"
+      },
+      "hydraulic_power": {
+        "value": 1084.7214999595312,
+        "siValue": 1084.7214999595312,
+        "unit": "W",
+        "state": "calculated_locked"
+      },
+      "efficiency": {
+        "value": 0.75,
+        "siValue": 0.75,
+        "unit": "-",
+        "state": "calculated_locked"
+      },
+      "outlet_temperature": {
+        "value": 288.9282313555253,
+        "siValue": 288.9282313555253,
+        "unit": "K",
+        "state": "calculated_locked"
+      },
+      "status": "solved",
+      "messages": []
+    },
+    "4": {
+      "duty": {
+        "value": 62196.18471203229,
+        "siValue": 62196.18471203229,
+        "unit": "W",
+        "state": "calculated_locked"
+      },
+      "outlet_temperature": {
+        "value": 333.15,
+        "siValue": 333.15,
+        "unit": "K",
+        "state": "calculated_locked"
+      },
+      "status": "solved",
+      "messages": []
+    },
+    "5": {
+      "duty": {
+        "value": 4.5925844460725784e-08,
+        "siValue": 4.5925844460725784e-08,
+        "unit": "W",
+        "state": "calculated_locked"
+      },
+      "temperature": {
+        "value": 305.9153877825273,
+        "siValue": 305.9153877825273,
+        "unit": "K",
+        "state": "calculated_locked"
+      },
+      "pressure": {
+        "value": 500000.0,
+        "siValue": 500000.0,
+        "unit": "Pa",
+        "state": "calculated_locked"
+      },
+      "vapour_fraction": {
+        "value": 0.23426528499845542,
+        "siValue": 0.23426528499845542,
+        "unit": "-",
+        "state": "calculated_locked"
+      },
+      "status": "solved",
+      "messages": []
+    },
+    "7": {
+      "molar_flow_in": {
+        "value": 7.59410470663993,
+        "siValue": 7.59410470663993,
+        "unit": "mol/s",
+        "state": "calculated_locked"
+      },
+      "status": "solved",
+      "messages": []
+    },
+    "6": {
+      "molar_flow_in": {
+        "value": 2.3233047536646243,
+        "siValue": 2.3233047536646243,
+        "unit": "mol/s",
+        "state": "calculated_locked"
+      },
+      "status": "solved",
+      "messages": []
+    }
+  }
+}

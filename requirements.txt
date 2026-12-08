@@ -1,0 +1,10 @@
+# Same packages as the SimData virtual environment (C:\Claude\05_Code\SimData\.venv); versions used for E1
+thermo==0.6.1
+chemicals==1.5.2
+numpy>=2.0
+scipy>=1.13
+PyYAML>=6
+# tests and validation
+pytest>=8
+jsonschema>=4
+CoolProp>=7

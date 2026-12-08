@@ -1,0 +1,129 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://risol.invalid/schema/risol-model.v2.schema.json",
+  "title": "risol-model v2 (round 3d contract, spec §10.10 + §3.6 UnitValue / Environment)",
+  "type": "object",
+  "required": ["format", "version", "components", "environment", "unitSet", "solverOptions", "blocks", "streams"],
+  "properties": {
+    "format": { "const": "risol-model" },
+    "version": { "const": 2 },
+    "components": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "name"],
+        "properties": { "id": { "type": "string", "minLength": 1 }, "name": { "type": "string" }, "cas": { "type": "string" } }
+      }
+    },
+    "environment": {
+      "type": "object",
+      "required": ["id", "name", "propertyPackage", "packageMode", "options"],
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "propertyPackage": { "type": "string", "minLength": 1 },
+        "packageMode": { "enum": ["predefined", "custom"] },
+        "customModels": { "type": "object" },
+        "options": {
+          "type": "object",
+          "properties": {
+            "checkFreezeOut": { "type": "boolean" },
+            "freezeOutDelta_K": { "type": "number" },
+            "phaseTolerancePct": { "type": "number" },
+            "emulsionEnabled": { "type": "boolean" }
+          }
+        }
+      }
+    },
+    "unitSet": { "enum": ["SI", "Metric", "US", "Custom"] },
+    "customUnits": { "type": "object", "additionalProperties": { "type": "string" }, "description": "SimData quantity id -> unit symbol; applied on top of SI when unitSet is Custom (E2)" },
+    "solverOptions": {
+      "type": "object",
+      "required": ["maxIterations", "tolerance", "recycleAcceleration", "timeoutSeconds"],
+      "properties": {
+        "maxIterations": { "type": "integer", "minimum": 1 },
+        "tolerance": { "type": "number", "exclusiveMinimum": 0 },
+        "recycleAcceleration": { "enum": ["wegstein", "direct", "broyden"] },
+        "timeoutSeconds": { "type": "number", "exclusiveMinimum": 0 }
+      }
+    },
+    "blocks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "tag", "unitOp", "params", "ports"],
+        "properties": {
+          "id": { "type": "string" },
+          "tag": { "type": "string" },
+          "unitOp": { "type": "string", "minLength": 1 },
+          "column": { "type": "object", "description": "Column configuration (E2): see engine/README.md" },
+          "params": { "type": "object", "additionalProperties": { "$ref": "#/definitions/unitValue" } },
+          "ports": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["id", "direction", "kind"],
+              "properties": {
+                "id": { "type": "string" },
+                "direction": { "enum": ["inlet", "outlet", "bidirectional"] },
+                "kind": { "enum": ["material", "energy", "signal", "any"] },
+                "label": { "type": "string" },
+                "role": { "type": "string" },
+                "multi": { "type": "boolean" },
+                "required": { "type": "boolean" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "streams": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "role", "from", "to", "spec"],
+        "properties": {
+          "id": { "type": "string" },
+          "name": { "type": "string" },
+          "role": { "enum": ["material", "energy", "signal"] },
+          "from": { "oneOf": [{ "type": "null" }, { "$ref": "#/definitions/end" }] },
+          "to": { "oneOf": [{ "type": "null" }, { "$ref": "#/definitions/end" }] },
+          "spec": {
+            "type": "object",
+            "properties": {
+              "temperature": { "$ref": "#/definitions/unitValue" },
+              "pressure": { "$ref": "#/definitions/unitValue" },
+              "molarFlow": { "$ref": "#/definitions/unitValue" },
+              "massFlow": { "$ref": "#/definitions/unitValue" },
+              "stdLiquidVolFlow": { "$ref": "#/definitions/unitValue" },
+              "vapourFraction": { "$ref": "#/definitions/unitValue" },
+              "molarEnthalpy": { "$ref": "#/definitions/unitValue" },
+              "molarEntropy": { "$ref": "#/definitions/unitValue" },
+              "composition": { "type": "object", "additionalProperties": { "$ref": "#/definitions/unitValue" } },
+              "componentFlows": { "type": "object", "additionalProperties": { "$ref": "#/definitions/unitValue" } },
+              "basis": { "enum": ["mole", "mass", "std_liquid_volume"] }
+            },
+            "additionalProperties": false
+          }
+        }
+      }
+    }
+  },
+  "definitions": {
+    "end": {
+      "type": "object",
+      "required": ["block", "port"],
+      "properties": { "block": { "type": "string" }, "port": { "type": ["string", "null"] } }
+    },
+    "unitValue": {
+      "type": "object",
+      "required": ["value", "siValue", "unit", "state"],
+      "properties": {
+        "value": { "type": ["number", "null"] },
+        "siValue": { "type": ["number", "null"] },
+        "unit": { "type": "string" },
+        "state": { "enum": ["empty", "user_specified", "calculated_overwritable", "calculated_locked", "solver_driven", "failed", "extrapolated", "out_of_range"] }
+      }
+    }
+  }
+}

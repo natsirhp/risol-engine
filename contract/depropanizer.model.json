@@ -1,0 +1,167 @@
+{
+  "format": "flowdraft-model",
+  "version": 1,
+  "units": "SI",
+  "components": [
+    {
+      "id": "ethane",
+      "name": "Ethane"
+    },
+    {
+      "id": "propane",
+      "name": "Propane"
+    },
+    {
+      "id": "butane",
+      "name": "Butane"
+    },
+    {
+      "id": "pentane",
+      "name": "Pentane"
+    }
+  ],
+  "blocks": [
+    {
+      "id": "1",
+      "tag": "Feed",
+      "kind": "source",
+      "params": {},
+      "ports": [
+        {
+          "id": "out",
+          "direction": "outlet",
+          "kind": "material"
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "tag": "T-101",
+      "kind": "column",
+      "params": {},
+      "ports": [
+        {
+          "id": "feed",
+          "direction": "inlet",
+          "kind": "material"
+        },
+        {
+          "id": "overhead",
+          "direction": "outlet",
+          "kind": "material"
+        },
+        {
+          "id": "bottoms",
+          "direction": "outlet",
+          "kind": "material"
+        }
+      ],
+      "column": {
+        "stages": 20,
+        "condenser": "total",
+        "reboiler": true,
+        "pressure": {
+          "condenser": 1600000.0,
+          "stage_drop": 1000.0
+        },
+        "feeds": [
+          {
+            "stage": 10
+          }
+        ],
+        "specs": [
+          {
+            "kind": "overhead_purity",
+            "component": "propane",
+            "value": 0.92
+          },
+          {
+            "kind": "reflux_ratio",
+            "value": 2.5
+          }
+        ]
+      }
+    },
+    {
+      "id": "3",
+      "tag": "Overhead",
+      "kind": "sink",
+      "params": {},
+      "ports": [
+        {
+          "id": "in",
+          "direction": "inlet",
+          "kind": "material"
+        }
+      ]
+    },
+    {
+      "id": "4",
+      "tag": "Bottoms",
+      "kind": "sink",
+      "params": {},
+      "ports": [
+        {
+          "id": "in",
+          "direction": "inlet",
+          "kind": "material"
+        }
+      ]
+    }
+  ],
+  "streams": [
+    {
+      "id": "1",
+      "name": "Feed",
+      "role": "material",
+      "from": {
+        "block": "1",
+        "port": "out"
+      },
+      "to": {
+        "block": "2",
+        "port": "feed"
+      },
+      "specs": {
+        "T": 350.0,
+        "P": 1700000.0,
+        "flow_molar": 100.0,
+        "composition": {
+          "ethane": 0.02,
+          "propane": 0.38,
+          "butane": 0.35,
+          "pentane": 0.25
+        },
+        "basis": "mole"
+      }
+    },
+    {
+      "id": "2",
+      "name": "Propane",
+      "role": "material",
+      "from": {
+        "block": "2",
+        "port": "overhead"
+      },
+      "to": {
+        "block": "3",
+        "port": "in"
+      },
+      "specs": {}
+    },
+    {
+      "id": "3",
+      "name": "C4+",
+      "role": "material",
+      "from": {
+        "block": "2",
+        "port": "bottoms"
+      },
+      "to": {
+        "block": "4",
+        "port": "in"
+      },
+      "specs": {}
+    }
+  ]
+}

@@ -1,0 +1,1418 @@
+{
+  "format_version": 2,
+  "pages": [
+    {
+      "name": "Gas compression",
+      "shapes": [
+        {
+          "id": 3,
+          "kind": {
+            "Stencil": "blk/source"
+          },
+          "center": {
+            "x": 150.0,
+            "y": 330.0
+          },
+          "size": {
+            "x": 96.0,
+            "y": 48.0
+          },
+          "rotation": 0.0,
+          "text": "Feed",
+          "style": {
+            "fill": {
+              "r": 0,
+              "g": 0,
+              "b": 0,
+              "a": 0
+            },
+            "stroke": {
+              "r": 0,
+              "g": 0,
+              "b": 0,
+              "a": 255
+            },
+            "stroke_width": 1.5,
+            "line_style": "Solid",
+            "font_size": 11.0,
+            "text_color": {
+              "r": 20,
+              "g": 24,
+              "b": 32,
+              "a": 255
+            }
+          },
+          "layer": 0,
+          "group": null,
+          "ports": [
+            {
+              "x": 0.5,
+              "y": 0.0
+            }
+          ],
+          "text_pos": "below",
+          "data": [
+            {
+              "label": "Tag",
+              "value": "Feed"
+            },
+            {
+              "label": "Description",
+              "value": ""
+            },
+            {
+              "label": "Service",
+              "value": ""
+            }
+          ],
+          "port_info": [
+            {
+              "id": "outlet",
+              "direction": "outlet",
+              "kind": "material",
+              "label": "Outlet",
+              "required": true
+            }
+          ],
+          "unit_op": {
+            "kind": "source",
+            "params": [
+              {
+                "label": "temperature",
+                "value": "",
+                "unit": "°C"
+              },
+              {
+                "label": "pressure",
+                "value": "",
+                "unit": "bar(a)"
+              },
+              {
+                "label": "molar_flow",
+                "value": "",
+                "unit": "kmol/h"
+              },
+              {
+                "label": "mass_flow",
+                "value": "",
+                "unit": "kg/h"
+              }
+            ],
+            "catalog": "source"
+          }
+        },
+        {
+          "id": 4,
+          "kind": {
+            "Stencil": "blk/compressor"
+          },
+          "center": {
+            "x": 500.0,
+            "y": 330.0
+          },
+          "size": {
+            "x": 108.0,
+            "y": 90.0
+          },
+          "rotation": 0.0,
+          "text": "K-101",
+          "style": {
+            "fill": {
+              "r": 0,
+              "g": 0,
+              "b": 0,
+              "a": 0
+            },
+            "stroke": {
+              "r": 0,
+              "g": 0,
+              "b": 0,
+              "a": 255
+            },
+            "stroke_width": 1.5,
+            "line_style": "Solid",
+            "font_size": 11.0,
+            "text_color": {
+              "r": 20,
+              "g": 24,
+              "b": 32,
+              "a": 255
+            }
+          },
+          "layer": 0,
+          "group": null,
+          "ports": [
+            {
+              "x": -0.5,
+              "y": 0.0
+            },
+            {
+              "x": 0.5,
+              "y": 0.0
+            },
+            {
+              "x": 0.0,
+              "y": 0.5
+            }
+          ],
+          "text_pos": "below",
+          "data": [
+            {
+              "label": "Tag",
+              "value": "K-101"
+            },
+            {
+              "label": "Description",
+              "value": ""
+            },
+            {
+              "label": "Service",
+              "value": ""
+            }
+          ],
+          "port_info": [
+            {
+              "id": "inlet",
+              "direction": "inlet",
+              "kind": "material",
+              "label": "Inlet",
+              "required": true
+            },
+            {
+              "id": "outlet",
+              "direction": "outlet",
+              "kind": "material",
+              "label": "Outlet",
+              "required": true
+            },
+            {
+              "id": "power",
+              "direction": "inlet",
+              "kind": "energy",
+              "label": "Power",
+              "required": true
+            }
+          ],
+          "unit_op": {
+            "kind": "compressor",
+            "params": [
+              {
+                "label": "outlet_pressure",
+                "value": "30",
+                "unit": "bar(a)"
+              },
+              {
+                "label": "pressure_ratio",
+                "value": ""
+              },
+              {
+                "label": "isentropic_efficiency",
+                "value": "0.75",
+                "unit": "-"
+              },
+              {
+                "label": "power",
+                "value": "",
+                "unit": "kW",
+                "calculated": true
+              }
+            ],
+            "catalog": "compressor"
+          }
+        },
+        {
+          "id": 5,
+          "kind": {
+            "Stencil": "blk/sink"
+          },
+          "center": {
+            "x": 850.0,
+            "y": 330.0
+          },
+          "size": {
+            "x": 96.0,
+            "y": 48.0
+          },
+          "rotation": 0.0,
+          "text": "Product",
+          "style": {
+            "fill": {
+              "r": 0,
+              "g": 0,
+              "b": 0,
+              "a": 0
+            },
+            "stroke": {
+              "r": 0,
+              "g": 0,
+              "b": 0,
+              "a": 255
+            },
+            "stroke_width": 1.5,
+            "line_style": "Solid",
+            "font_size": 11.0,
+            "text_color": {
+              "r": 20,
+              "g": 24,
+              "b": 32,
+              "a": 255
+            }
+          },
+          "layer": 0,
+          "group": null,
+          "ports": [
+            {
+              "x": -0.5,
+              "y": 0.0
+            }
+          ],
+          "text_pos": "below",
+          "data": [
+            {
+              "label": "Tag",
+              "value": "Product"
+            },
+            {
+              "label": "Description",
+              "value": ""
+            },
+            {
+              "label": "Service",
+              "value": ""
+            }
+          ],
+          "port_info": [
+            {
+              "id": "inlet",
+              "direction": "inlet",
+              "kind": "material",
+              "label": "Inlet",
+              "required": true
+            }
+          ],
+          "unit_op": {
+            "kind": "sink",
+            "catalog": "sink"
+          }
+        },
+        {
+          "id": 9,
+          "kind": "TextBox",
+          "center": {
+            "x": 500.0,
+            "y": 70.0
+          },
+          "size": {
+            "x": 560.0,
+            "y": 36.0
+          },
+          "rotation": 0.0,
+          "text": "Gas compression (RiSol example)",
+          "style": {
+            "fill": {
+              "r": 0,
+              "g": 0,
+              "b": 0,
+              "a": 0
+            },
+            "stroke": {
+              "r": 0,
+              "g": 0,
+              "b": 0,
+              "a": 0
+            },
+            "stroke_width": 1.0,
+            "line_style": "Solid",
+            "font_size": 20.0,
+            "text_color": {
+              "r": 20,
+              "g": 24,
+              "b": 32,
+              "a": 255
+            }
+          },
+          "layer": 0,
+          "group": null
+        },
+        {
+          "id": 10,
+          "kind": "TextBox",
+          "center": {
+            "x": 500.0,
+            "y": 130.0
+          },
+          "size": {
+            "x": 640.0,
+            "y": 19.8
+          },
+          "rotation": 0.0,
+          "text": "Methane / ethane 50:50 (mole), 5000 kg/h, 30 °C, 10 bar(a) compressed to 30 bar(a)",
+          "style": {
+            "fill": {
+              "r": 0,
+              "g": 0,
+              "b": 0,
+              "a": 0
+            },
+            "stroke": {
+              "r": 0,
+              "g": 0,
+              "b": 0,
+              "a": 0
+            },
+            "stroke_width": 1.0,
+            "line_style": "Solid",
+            "font_size": 11.0,
+            "text_color": {
+              "r": 20,
+              "g": 24,
+              "b": 32,
+              "a": 255
+            }
+          },
+          "layer": 0,
+          "group": null
+        },
+        {
+          "id": 11,
+          "kind": "TextBox",
+          "center": {
+            "x": 500.0,
+            "y": 640.0
+          },
+          "size": {
+            "x": 720.0,
+            "y": 19.8
+          },
+          "rotation": 0.0,
+          "text": "Process tab: Run RiSol. Stream tags show T and P; K-101 shows its shaft power. Change K-101's outlet pressure or efficiency in Shape Data.",
+          "style": {
+            "fill": {
+              "r": 0,
+              "g": 0,
+              "b": 0,
+              "a": 0
+            },
+            "stroke": {
+              "r": 0,
+              "g": 0,
+              "b": 0,
+              "a": 0
+            },
+            "stroke_width": 1.0,
+            "line_style": "Solid",
+            "font_size": 11.0,
+            "text_color": {
+              "r": 20,
+              "g": 24,
+              "b": 32,
+              "a": 255
+            }
+          },
+          "layer": 0,
+          "group": null
+        }
+      ],
+      "connectors": [
+        {
+          "id": 6,
+          "start": {
+            "Attached": {
+              "shape": 3,
+              "point": 0
+            }
+          },
+          "end": {
+            "Attached": {
+              "shape": 4,
+              "point": 0
+            }
+          },
+          "routing": "Orthogonal",
+          "start_arrow": "None",
+          "end_arrow": "Filled",
+          "text": "",
+          "style": {
+            "fill": {
+              "r": 255,
+              "g": 255,
+              "b": 255,
+              "a": 255
+            },
+            "stroke": {
+              "r": 0,
+              "g": 102,
+              "b": 204,
+              "a": 255
+            },
+            "stroke_width": 1.5,
+            "line_style": "Solid",
+            "font_size": 12.0,
+            "text_color": {
+              "r": 20,
+              "g": 24,
+              "b": 32,
+              "a": 255
+            }
+          },
+          "layer": 0,
+          "stream": {
+            "role": "material",
+            "name": "1",
+            "specs": {
+              "temperature": {
+                "value": 30.0,
+                "unit": "°C"
+              },
+              "pressure": {
+                "value": 10.0,
+                "unit": "bar(a)"
+              },
+              "mass_flow": {
+                "value": 5000.0,
+                "unit": "kg/h"
+              },
+              "composition": [
+                {
+                  "component": "methane",
+                  "fraction": 0.5
+                },
+                {
+                  "component": "ethane",
+                  "fraction": 0.5
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": 7,
+          "start": {
+            "Attached": {
+              "shape": 4,
+              "point": 1
+            }
+          },
+          "end": {
+            "Attached": {
+              "shape": 5,
+              "point": 0
+            }
+          },
+          "routing": "Orthogonal",
+          "start_arrow": "None",
+          "end_arrow": "Filled",
+          "text": "",
+          "style": {
+            "fill": {
+              "r": 255,
+              "g": 255,
+              "b": 255,
+              "a": 255
+            },
+            "stroke": {
+              "r": 0,
+              "g": 102,
+              "b": 204,
+              "a": 255
+            },
+            "stroke_width": 1.5,
+            "line_style": "Solid",
+            "font_size": 12.0,
+            "text_color": {
+              "r": 20,
+              "g": 24,
+              "b": 32,
+              "a": 255
+            }
+          },
+          "layer": 0,
+          "stream": {
+            "role": "material",
+            "name": "2"
+          }
+        },
+        {
+          "id": 8,
+          "start": {
+            "Free": {
+              "at": {
+                "x": 500.0,
+                "y": 430.0
+              }
+            }
+          },
+          "end": {
+            "Attached": {
+              "shape": 4,
+              "point": 2
+            }
+          },
+          "routing": "Orthogonal",
+          "start_arrow": "None",
+          "end_arrow": "Filled",
+          "text": "",
+          "style": {
+            "fill": {
+              "r": 255,
+              "g": 255,
+              "b": 255,
+              "a": 255
+            },
+            "stroke": {
+              "r": 204,
+              "g": 36,
+              "b": 36,
+              "a": 255
+            },
+            "stroke_width": 1.25,
+            "line_style": "Dashed",
+            "font_size": 12.0,
+            "text_color": {
+              "r": 20,
+              "g": 24,
+              "b": 32,
+              "a": 255
+            }
+          },
+          "layer": 0,
+          "stream": {
+            "role": "energy",
+            "name": "Q-1"
+          }
+        }
+      ],
+      "layers": [
+        {
+          "name": "Layer 1",
+          "visible": true,
+          "locked": false,
+          "print": true
+        },
+        {
+          "name": "Results",
+          "visible": true,
+          "locked": false,
+          "print": true
+        }
+      ],
+      "setup": {
+        "paper": "A4",
+        "orientation": "Landscape",
+        "width_mm": 297.0,
+        "height_mm": 210.0,
+        "scale_page": 1.0,
+        "scale_real": 1.0,
+        "units": "Mm",
+        "auto_size": true,
+        "line_jumps": "Arc"
+      },
+      "uid": 2
+    }
+  ],
+  "next_id": 12,
+  "components": [
+    {
+      "id": "methane",
+      "name": "Methane",
+      "cas": "74-82-8"
+    },
+    {
+      "id": "ethane",
+      "name": "Ethane",
+      "cas": "74-84-0"
+    }
+  ],
+  "results": {
+    "format": "risol-results",
+    "version": 2,
+    "status": "converged",
+    "messages": [
+      {
+        "level": "info",
+        "text": "methane: SimData known issue (KI-2): Same as KI-1; use the EOS density at the stream conditions"
+      }
+    ],
+    "streams": {
+      "6": {
+        "T": 303.15,
+        "P": 1000000.0,
+        "flow_molar": 60.24045580338479,
+        "flow_mass": 1.3888888888888888,
+        "vapour_fraction": 1.0,
+        "composition": {
+          "ethane": 0.5,
+          "methane": 0.5
+        },
+        "actual_volume_flow": 0.14508051086768464,
+        "api_gravity": 496.2800818042655,
+        "compressibility": 0.9554964311987684,
+        "compressibility_vapour": 0.9554964311987684,
+        "cp_molar": 46.402064335977755,
+        "cp_molar_vapour": 46.402064335977755,
+        "density_vapour": 9.573228551390848,
+        "dynamic_viscosity_vapour": 0.000010264069976507933,
+        "enthalpy_flow": -7732.656308296476,
+        "enthalpy_molar": -128.36317728960466,
+        "enthalpy_molar_vapour": -128.36317728960466,
+        "entropy_molar": -13.320988099603044,
+        "entropy_molar_vapour": -13.320988099603044,
+        "gross_ideal_gas_heating_value_molar": 1225616.5,
+        "ideal_gas_cp_cv_ratio": 1.2298456011158092,
+        "kinematic_viscosity_vapour": 1.072163891356873e-6,
+        "liquid_actual_vol_flow": 0.0,
+        "liquid_mass_flow": 0.0,
+        "liquid_molar_flow": 0.0,
+        "mass_cp": 2012.6026841884457,
+        "mass_density": 9.573228551390848,
+        "mass_enthalpy": -5567.512541973463,
+        "mass_entropy": -577.7729243075174,
+        "messages": [],
+        "molar_fraction_liquid": 0.0,
+        "molar_fraction_vapour": 1.0,
+        "molecular_weight": 0.02305575,
+        "mw_vapour": 0.02305575,
+        "net_ideal_gas_heating_value_mass": 57931112.19543932,
+        "net_ideal_gas_heating_value_molar": 1335645.24,
+        "net_ideal_gas_heating_value_vol": 56379331.24824739,
+        "phase_table": {
+          "total": {
+            "actual_volume_flow": {
+              "siValue": 0.14508051086768464,
+              "state": "calculated_locked",
+              "unit": "m³/s",
+              "value": 0.14508051086768464
+            },
+            "api_gravity": {
+              "siValue": 496.2800818042655,
+              "state": "calculated_locked",
+              "unit": "-",
+              "value": 496.2800818042655
+            },
+            "compressibility": {
+              "siValue": 0.9554964311987684,
+              "state": "calculated_locked",
+              "unit": "-",
+              "value": 0.9554964311987684
+            },
+            "cp_molar": {
+              "siValue": 46.402064335977755,
+              "state": "calculated_locked",
+              "unit": "J/(mol·K)",
+              "value": 46.402064335977755
+            },
+            "dynamic_viscosity": {
+              "siValue": 0.000010264069976507933,
+              "state": "calculated_locked",
+              "unit": "-",
+              "value": 0.000010264069976507933
+            },
+            "enthalpy_flow": {
+              "siValue": -7732.656308296476,
+              "state": "calculated_locked",
+              "unit": "W",
+              "value": -7732.656308296476
+            },
+            "enthalpy_molar": {
+              "siValue": -128.36317728960466,
+              "state": "calculated_locked",
+              "unit": "J/mol",
+              "value": -128.36317728960466
+            },
+            "entropy_molar": {
+              "siValue": -13.320988099603044,
+              "state": "calculated_locked",
+              "unit": "J/(mol·K)",
+              "value": -13.320988099603044
+            },
+            "fraction": {
+              "siValue": 1.0,
+              "state": "calculated_locked",
+              "unit": "-",
+              "value": 1.0
+            },
+            "ideal_gas_cp_cv_ratio": {
+              "siValue": 1.2298456011158092,
+              "state": "calculated_locked",
+              "unit": "-",
+              "value": 1.2298456011158092
+            },
+            "kinematic_viscosity": {
+              "siValue": 1.072163891356873e-6,
+              "state": "calculated_locked",
+              "unit": "-",
+              "value": 1.072163891356873e-6
+            },
+            "mass_cp": {
+              "siValue": 2012.6026841884457,
+              "state": "calculated_locked",
+              "unit": "J/(kg·K)",
+              "value": 2012.6026841884457
+            },
+            "mass_density": {
+              "siValue": 9.573228551390848,
+              "state": "calculated_locked",
+              "unit": "kg/m³",
+              "value": 9.573228551390848
+            },
+            "mass_enthalpy": {
+              "siValue": -5567.512541973463,
+              "state": "calculated_locked",
+              "unit": "J/kg",
+              "value": -5567.512541973463
+            },
+            "mass_entropy": {
+              "siValue": -577.7729243075174,
+              "state": "calculated_locked",
+              "unit": "J/(kg·K)",
+              "value": -577.7729243075174
+            },
+            "mass_flow": {
+              "siValue": 1.3888888888888888,
+              "state": "calculated_locked",
+              "unit": "kg/s",
+              "value": 1.3888888888888888
+            },
+            "molar_flow": {
+              "siValue": 60.24045580338479,
+              "state": "calculated_locked",
+              "unit": "mol/s",
+              "value": 60.24045580338479
+            },
+            "molecular_weight": {
+              "siValue": 0.02305575,
+              "state": "calculated_locked",
+              "unit": "kg/kmol",
+              "value": 23.05575
+            },
+            "net_ideal_gas_heating_value_vol": {
+              "siValue": 56379331.24824739,
+              "state": "calculated_locked",
+              "unit": "-",
+              "value": 56379331.24824739
+            },
+            "pressure": {
+              "siValue": 1000000.0,
+              "state": "calculated_locked",
+              "unit": "Pa",
+              "value": 1000000.0
+            },
+            "specific_gravity": {
+              "siValue": 0.22539740285057028,
+              "state": "calculated_locked",
+              "unit": "-",
+              "value": 0.22539740285057028
+            },
+            "std_liquid_vol_flow": {
+              "siValue": 0.006168025381383071,
+              "state": "calculated_locked",
+              "unit": "m³(liq)/s",
+              "value": 0.006168025381383071
+            },
+            "std_vapour_vol_flow": {
+              "siValue": 1.4271165738902312,
+              "state": "calculated_locked",
+              "unit": "m³(std)/h",
+              "value": 5137.619666004833
+            },
+            "temperature": {
+              "siValue": 303.15,
+              "state": "calculated_locked",
+              "unit": "K",
+              "value": 303.15
+            },
+            "thermal_conductivity": {
+              "siValue": 0.027881632420927744,
+              "state": "calculated_locked",
+              "unit": "-",
+              "value": 0.027881632420927744
+            }
+          },
+          "vapor": {
+            "actual_volume_flow": {
+              "siValue": 0.14508051086768464,
+              "state": "calculated_locked",
+              "unit": "m³/s",
+              "value": 0.14508051086768464
+            },
+            "api_gravity": {
+              "siValue": 496.2800818042655,
+              "state": "calculated_locked",
+              "unit": "-",
+              "value": 496.2800818042655
+            },
+            "compressibility": {
+              "siValue": 0.9554964311987684,
+              "state": "calculated_locked",
+              "unit": "-",
+              "value": 0.9554964311987684
+            },
+            "cp_molar": {
+              "siValue": 46.402064335977755,
+              "state": "calculated_locked",
+              "unit": "J/(mol·K)",
+              "value": 46.402064335977755
+            },
+            "dynamic_viscosity": {
+              "siValue": 0.000010264069976507933,
+              "state": "calculated_locked",
+              "unit": "-",
+              "value": 0.000010264069976507933
+            },
+            "enthalpy_flow": {
+              "siValue": -7732.656308296476,
+              "state": "calculated_locked",
+              "unit": "W",
+              "value": -7732.656308296476
+            },
+            "enthalpy_molar": {
+              "siValue": -128.36317728960466,
+              "state": "calculated_locked",
+              "unit": "J/mol",
+              "value": -128.36317728960466
+            },
+            "entropy_molar": {
+              "siValue": -13.320988099603044,
+              "state": "calculated_locked",
+              "unit": "J/(mol·K)",
+              "value": -13.320988099603044
+            },
+            "fraction": {
+              "siValue": 1.0,
+              "state": "calculated_locked",
+              "unit": "-",
+              "value": 1.0
+            },
+            "ideal_gas_cp_cv_ratio": {
+              "siValue": 1.2298456011158092,
+              "state": "calculated_locked",
+              "unit": "-",
+              "value": 1.2298456011158092
+            },
+            "kinematic_viscosity": {
+              "siValue": 1.072163891356873e-6,
+              "state": "calculated_locked",
+              "unit": "-",
+              "value": 1.072163891356873e-6
+            },
+            "mass_cp": {
+              "siValue": 2012.6026841884457,
+              "state": "calculated_locked",
+              "unit": "J/(kg·K)",
+              "value": 2012.6026841884457
+            },
+            "mass_density": {
+              "siValue": 9.573228551390848,
+              "state": "calculated_locked",
+              "unit": "kg/m³",
+              "value": 9.573228551390848
+            },
+            "mass_enthalpy": {
+              "siValue": -5567.512541973463,
+              "state": "calculated_locked",
+              "unit": "J/kg",
+              "value": -5567.512541973463
+            },
+            "mass_entropy": {
+              "siValue": -577.7729243075174,
+              "state": "calculated_locked",
+              "unit": "J/(kg·K)",
+              "value": -577.7729243075174
+            },
+            "mass_flow": {
+              "siValue": 1.3888888888888888,
+              "state": "calculated_locked",
+              "unit": "kg/s",
+              "value": 1.3888888888888888
+            },
+            "molar_flow": {
+              "siValue": 60.24045580338479,
+              "state": "calculated_locked",
+              "unit": "mol/s",
+              "value": 60.24045580338479
+            },
+            "molecular_weight": {
+              "siValue": 0.02305575,
+              "state": "calculated_locked",
+              "unit": "kg/kmol",
+              "value": 23.05575
+            },
+            "net_ideal_gas_heating_value_vol": {
+              "siValue": 56379331.24824739,
+              "state": "calculated_locked",
+              "unit": "-",
+              "value": 56379331.24824739
+            },
+            "pressure": {
+              "siValue": 1000000.0,
+              "state": "calculated_locked",
+              "unit": "Pa",
+              "value": 1000000.0
+            },
+            "specific_gravity": {
+              "siValue": 0.22539740285057028,
+              "state": "calculated_locked",
+              "unit": "-",
+              "value": 0.22539740285057028
+            },
+            "std_liquid_vol_flow": {
+              "siValue": 0.006168025381383071,
+              "state": "calculated_locked",
+              "unit": "m³(liq)/s",
+              "value": 0.006168025381383071
+            },
+            "std_vapour_vol_flow": {
+              "siValue": 1.4271165738902312,
+              "state": "calculated_locked",
+              "unit": "m³(std)/h",
+              "value": 5137.619666004833
+            },
+            "temperature": {
+              "siValue": 303.15,
+              "state": "calculated_locked",
+              "unit": "K",
+              "value": 303.15
+            },
+            "thermal_conductivity": {
+              "siValue": 0.027881632420927744,
+              "state": "calculated_locked",
+              "unit": "-",
+              "value": 0.027881632420927744
+            }
+          }
+        },
+        "phases": "vapour",
+        "specific_gravity": 0.22539740285057028,
+        "status": "solved",
+        "std_liquid_vol_flow": 0.006168025381383071,
+        "std_vapour_vol_flow": 1.4271165738902312,
+        "thermal_conductivity_vapour": 0.027881632420927744,
+        "vapour_actual_vol_flow": 0.14508051086768464,
+        "vapour_composition": {
+          "ethane": {
+            "siValue": 0.5,
+            "state": "calculated_locked",
+            "unit": "-",
+            "value": 0.5
+          },
+          "methane": {
+            "siValue": 0.5,
+            "state": "calculated_locked",
+            "unit": "-",
+            "value": 0.5
+          }
+        },
+        "vapour_mass_flow": 1.3888888888888888,
+        "vapour_molar_flow": 60.24045580338479
+      },
+      "7": {
+        "T": 390.6101526732364,
+        "P": 3000000.0,
+        "flow_molar": 60.24045580338479,
+        "flow_mass": 1.3888888888888888,
+        "vapour_fraction": 1.0,
+        "composition": {
+          "ethane": 0.5,
+          "methane": 0.5
+        },
+        "actual_volume_flow": 0.06172325151738792,
+        "api_gravity": 496.2800818042655,
+        "compressibility": 0.946463977606784,
+        "compressibility_vapour": 0.946463977606784,
+        "cp_molar": 55.444504800874014,
+        "cp_molar_vapour": 55.444504800874014,
+        "density_vapour": 22.50187497814544,
+        "dynamic_viscosity_vapour": 0.000012879216349099997,
+        "enthalpy_flow": 226237.6967846625,
+        "enthalpy_molar": 3755.5774399029465,
+        "enthalpy_molar_vapour": 3755.5774399029465,
+        "entropy_molar": -10.777293105001398,
+        "entropy_molar_vapour": -10.777293105001398,
+        "gross_ideal_gas_heating_value_molar": 1225616.5,
+        "ideal_gas_cp_cv_ratio": 1.18966217154681,
+        "kinematic_viscosity_vapour": 5.723619192448945e-7,
+        "liquid_actual_vol_flow": 0.0,
+        "liquid_mass_flow": 0.0,
+        "liquid_molar_flow": 0.0,
+        "mass_cp": 2404.801613518277,
+        "mass_density": 22.50187497814544,
+        "mass_enthalpy": 162891.14168495697,
+        "mass_entropy": -467.44491525981147,
+        "messages": [],
+        "molar_fraction_liquid": 0.0,
+        "molar_fraction_vapour": 1.0,
+        "molecular_weight": 0.02305575,
+        "mw_vapour": 0.02305575,
+        "net_ideal_gas_heating_value_mass": 57931112.19543932,
+        "net_ideal_gas_heating_value_molar": 1335645.24,
+        "net_ideal_gas_heating_value_vol": 56379331.24824739,
+        "phase_table": {
+          "total": {
+            "actual_volume_flow": {
+              "siValue": 0.06172325151738792,
+              "state": "calculated_locked",
+              "unit": "m³/s",
+              "value": 0.06172325151738792
+            },
+            "api_gravity": {
+              "siValue": 496.2800818042655,
+              "state": "calculated_locked",
+              "unit": "-",
+              "value": 496.2800818042655
+            },
+            "compressibility": {
+              "siValue": 0.946463977606784,
+              "state": "calculated_locked",
+              "unit": "-",
+              "value": 0.946463977606784
+            },
+            "cp_molar": {
+              "siValue": 55.444504800874014,
+              "state": "calculated_locked",
+              "unit": "J/(mol·K)",
+              "value": 55.444504800874014
+            },
+            "dynamic_viscosity": {
+              "siValue": 0.000012879216349099997,
+              "state": "calculated_locked",
+              "unit": "-",
+              "value": 0.000012879216349099997
+            },
+            "enthalpy_flow": {
+              "siValue": 226237.6967846625,
+              "state": "calculated_locked",
+              "unit": "W",
+              "value": 226237.6967846625
+            },
+            "enthalpy_molar": {
+              "siValue": 3755.5774399029465,
+              "state": "calculated_locked",
+              "unit": "J/mol",
+              "value": 3755.5774399029465
+            },
+            "entropy_molar": {
+              "siValue": -10.777293105001398,
+              "state": "calculated_locked",
+              "unit": "J/(mol·K)",
+              "value": -10.777293105001398
+            },
+            "fraction": {
+              "siValue": 1.0,
+              "state": "calculated_locked",
+              "unit": "-",
+              "value": 1.0
+            },
+            "ideal_gas_cp_cv_ratio": {
+              "siValue": 1.18966217154681,
+              "state": "calculated_locked",
+              "unit": "-",
+              "value": 1.18966217154681
+            },
+            "kinematic_viscosity": {
+              "siValue": 5.723619192448945e-7,
+              "state": "calculated_locked",
+              "unit": "-",
+              "value": 5.723619192448945e-7
+            },
+            "mass_cp": {
+              "siValue": 2404.801613518277,
+              "state": "calculated_locked",
+              "unit": "J/(kg·K)",
+              "value": 2404.801613518277
+            },
+            "mass_density": {
+              "siValue": 22.50187497814544,
+              "state": "calculated_locked",
+              "unit": "kg/m³",
+              "value": 22.50187497814544
+            },
+            "mass_enthalpy": {
+              "siValue": 162891.14168495697,
+              "state": "calculated_locked",
+              "unit": "J/kg",
+              "value": 162891.14168495697
+            },
+            "mass_entropy": {
+              "siValue": -467.44491525981147,
+              "state": "calculated_locked",
+              "unit": "J/(kg·K)",
+              "value": -467.44491525981147
+            },
+            "mass_flow": {
+              "siValue": 1.3888888888888888,
+              "state": "calculated_locked",
+              "unit": "kg/s",
+              "value": 1.3888888888888888
+            },
+            "molar_flow": {
+              "siValue": 60.24045580338479,
+              "state": "calculated_locked",
+              "unit": "mol/s",
+              "value": 60.24045580338479
+            },
+            "molecular_weight": {
+              "siValue": 0.02305575,
+              "state": "calculated_locked",
+              "unit": "kg/kmol",
+              "value": 23.05575
+            },
+            "net_ideal_gas_heating_value_vol": {
+              "siValue": 56379331.24824739,
+              "state": "calculated_locked",
+              "unit": "-",
+              "value": 56379331.24824739
+            },
+            "pressure": {
+              "siValue": 3000000.0,
+              "state": "calculated_locked",
+              "unit": "Pa",
+              "value": 3000000.0
+            },
+            "specific_gravity": {
+              "siValue": 0.22539740285057028,
+              "state": "calculated_locked",
+              "unit": "-",
+              "value": 0.22539740285057028
+            },
+            "std_liquid_vol_flow": {
+              "siValue": 0.006168025381383071,
+              "state": "calculated_locked",
+              "unit": "m³(liq)/s",
+              "value": 0.006168025381383071
+            },
+            "std_vapour_vol_flow": {
+              "siValue": 1.4271165738902312,
+              "state": "calculated_locked",
+              "unit": "m³(std)/h",
+              "value": 5137.619666004833
+            },
+            "temperature": {
+              "siValue": 390.6101526732364,
+              "state": "calculated_locked",
+              "unit": "K",
+              "value": 390.6101526732364
+            },
+            "thermal_conductivity": {
+              "siValue": 0.042006475673168765,
+              "state": "calculated_locked",
+              "unit": "-",
+              "value": 0.042006475673168765
+            }
+          },
+          "vapor": {
+            "actual_volume_flow": {
+              "siValue": 0.06172325151738792,
+              "state": "calculated_locked",
+              "unit": "m³/s",
+              "value": 0.06172325151738792
+            },
+            "api_gravity": {
+              "siValue": 496.2800818042655,
+              "state": "calculated_locked",
+              "unit": "-",
+              "value": 496.2800818042655
+            },
+            "compressibility": {
+              "siValue": 0.946463977606784,
+              "state": "calculated_locked",
+              "unit": "-",
+              "value": 0.946463977606784
+            },
+            "cp_molar": {
+              "siValue": 55.444504800874014,
+              "state": "calculated_locked",
+              "unit": "J/(mol·K)",
+              "value": 55.444504800874014
+            },
+            "dynamic_viscosity": {
+              "siValue": 0.000012879216349099997,
+              "state": "calculated_locked",
+              "unit": "-",
+              "value": 0.000012879216349099997
+            },
+            "enthalpy_flow": {
+              "siValue": 226237.6967846625,
+              "state": "calculated_locked",
+              "unit": "W",
+              "value": 226237.6967846625
+            },
+            "enthalpy_molar": {
+              "siValue": 3755.5774399029465,
+              "state": "calculated_locked",
+              "unit": "J/mol",
+              "value": 3755.5774399029465
+            },
+            "entropy_molar": {
+              "siValue": -10.777293105001398,
+              "state": "calculated_locked",
+              "unit": "J/(mol·K)",
+              "value": -10.777293105001398
+            },
+            "fraction": {
+              "siValue": 1.0,
+              "state": "calculated_locked",
+              "unit": "-",
+              "value": 1.0
+            },
+            "ideal_gas_cp_cv_ratio": {
+              "siValue": 1.18966217154681,
+              "state": "calculated_locked",
+              "unit": "-",
+              "value": 1.18966217154681
+            },
+            "kinematic_viscosity": {
+              "siValue": 5.723619192448945e-7,
+              "state": "calculated_locked",
+              "unit": "-",
+              "value": 5.723619192448945e-7
+            },
+            "mass_cp": {
+              "siValue": 2404.801613518277,
+              "state": "calculated_locked",
+              "unit": "J/(kg·K)",
+              "value": 2404.801613518277
+            },
+            "mass_density": {
+              "siValue": 22.50187497814544,
+              "state": "calculated_locked",
+              "unit": "kg/m³",
+              "value": 22.50187497814544
+            },
+            "mass_enthalpy": {
+              "siValue": 162891.14168495697,
+              "state": "calculated_locked",
+              "unit": "J/kg",
+              "value": 162891.14168495697
+            },
+            "mass_entropy": {
+              "siValue": -467.44491525981147,
+              "state": "calculated_locked",
+              "unit": "J/(kg·K)",
+              "value": -467.44491525981147
+            },
+            "mass_flow": {
+              "siValue": 1.3888888888888888,
+              "state": "calculated_locked",
+              "unit": "kg/s",
+              "value": 1.3888888888888888
+            },
+            "molar_flow": {
+              "siValue": 60.24045580338479,
+              "state": "calculated_locked",
+              "unit": "mol/s",
+              "value": 60.24045580338479
+            },
+            "molecular_weight": {
+              "siValue": 0.02305575,
+              "state": "calculated_locked",
+              "unit": "kg/kmol",
+              "value": 23.05575
+            },
+            "net_ideal_gas_heating_value_vol": {
+              "siValue": 56379331.24824739,
+              "state": "calculated_locked",
+              "unit": "-",
+              "value": 56379331.24824739
+            },
+            "pressure": {
+              "siValue": 3000000.0,
+              "state": "calculated_locked",
+              "unit": "Pa",
+              "value": 3000000.0
+            },
+            "specific_gravity": {
+              "siValue": 0.22539740285057028,
+              "state": "calculated_locked",
+              "unit": "-",
+              "value": 0.22539740285057028
+            },
+            "std_liquid_vol_flow": {
+              "siValue": 0.006168025381383071,
+              "state": "calculated_locked",
+              "unit": "m³(liq)/s",
+              "value": 0.006168025381383071
+            },
+            "std_vapour_vol_flow": {
+              "siValue": 1.4271165738902312,
+              "state": "calculated_locked",
+              "unit": "m³(std)/h",
+              "value": 5137.619666004833
+            },
+            "temperature": {
+              "siValue": 390.6101526732364,
+              "state": "calculated_locked",
+              "unit": "K",
+              "value": 390.6101526732364
+            },
+            "thermal_conductivity": {
+              "siValue": 0.042006475673168765,
+              "state": "calculated_locked",
+              "unit": "-",
+              "value": 0.042006475673168765
+            }
+          }
+        },
+        "phases": "vapour",
+        "specific_gravity": 0.22539740285057028,
+        "status": "solved",
+        "std_liquid_vol_flow": 0.006168025381383071,
+        "std_vapour_vol_flow": 1.4271165738902312,
+        "thermal_conductivity_vapour": 0.042006475673168765,
+        "vapour_actual_vol_flow": 0.06172325151738792,
+        "vapour_composition": {
+          "ethane": {
+            "siValue": 0.5,
+            "state": "calculated_locked",
+            "unit": "-",
+            "value": 0.5
+          },
+          "methane": {
+            "siValue": 0.5,
+            "state": "calculated_locked",
+            "unit": "-",
+            "value": 0.5
+          }
+        },
+        "vapour_mass_flow": 1.3888888888888888,
+        "vapour_molar_flow": 60.24045580338479
+      }
+    },
+    "blocks": {
+      "3": {
+        "status": "solved",
+        "messages": []
+      },
+      "4": {
+        "power": 233970.3530929589,
+        "status": "solved",
+        "efficiency": 0.75,
+        "isentropic_efficiency": 0.75,
+        "isentropic_head": 126343.9906701978,
+        "isentropic_power": 175477.76481971916,
+        "messages": [],
+        "outlet_temperature": 390.6101526732364,
+        "pressure_ratio": 3.0
+      },
+      "5": {
+        "status": "solved",
+        "messages": [],
+        "molar_flow_in": 60.24045580338479
+      }
+    },
+    "run": {
+      "converged": true,
+      "iterations": 0,
+      "wallTimeMs": 2094,
+      "aborted": false,
+      "residual": 0.0,
+      "warnings": [
+        {
+          "code": "E-KNOWNISSUE",
+          "object": "methane",
+          "message": "methane: SimData known issue (KI-2): Same as KI-1; use the EOS density at the stream conditions",
+          "severity": "info"
+        }
+      ]
+    }
+  }
+}

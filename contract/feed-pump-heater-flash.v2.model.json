@@ -1,0 +1,365 @@
+{
+  "format": "risol-model",
+  "version": 2,
+  "components": [
+    {
+      "id": "water",
+      "name": "Water",
+      "cas": "7732-18-5"
+    },
+    {
+      "id": "ethanol",
+      "name": "Ethanol",
+      "cas": "64-17-5"
+    }
+  ],
+  "environment": {
+    "id": "env-1",
+    "name": "Environment 1",
+    "propertyPackage": "Peng-Robinson",
+    "packageMode": "predefined",
+    "options": {
+      "checkFreezeOut": false,
+      "freezeOutDelta_K": 5.0,
+      "phaseTolerancePct": 0.1,
+      "emulsionEnabled": false
+    }
+  },
+  "unitSet": "SI",
+  "solverOptions": {
+    "maxIterations": 100,
+    "tolerance": 1e-06,
+    "recycleAcceleration": "wegstein",
+    "timeoutSeconds": 600
+  },
+  "blocks": [
+    {
+      "id": "2",
+      "tag": "Feed",
+      "unitOp": "source",
+      "params": {},
+      "ports": [
+        {
+          "id": "out",
+          "direction": "outlet",
+          "kind": "material",
+          "label": "Feed",
+          "role": "",
+          "multi": false,
+          "required": true
+        }
+      ]
+    },
+    {
+      "id": "3",
+      "tag": "P-101",
+      "unitOp": "pump",
+      "params": {
+        "efficiency": {
+          "value": 0.75,
+          "siValue": 0.75,
+          "unit": "-",
+          "state": "user_specified"
+        },
+        "outlet_pressure": {
+          "value": 601325.0,
+          "siValue": 601325.0,
+          "unit": "Pa",
+          "state": "user_specified"
+        }
+      },
+      "ports": [
+        {
+          "id": "suction",
+          "direction": "inlet",
+          "kind": "material",
+          "label": "Suction",
+          "role": "",
+          "multi": false,
+          "required": true
+        },
+        {
+          "id": "discharge",
+          "direction": "outlet",
+          "kind": "material",
+          "label": "Discharge",
+          "role": "",
+          "multi": false,
+          "required": true
+        }
+      ]
+    },
+    {
+      "id": "4",
+      "tag": "E-101",
+      "unitOp": "heater",
+      "params": {
+        "duty": {
+          "value": null,
+          "siValue": null,
+          "unit": "W",
+          "state": "calculated_overwritable"
+        },
+        "outlet_temperature": {
+          "value": 353.15,
+          "siValue": 353.15,
+          "unit": "K",
+          "state": "user_specified"
+        },
+        "pressure_drop": {
+          "value": null,
+          "siValue": null,
+          "unit": "Pa",
+          "state": "empty"
+        }
+      },
+      "ports": [
+        {
+          "id": "inlet",
+          "direction": "inlet",
+          "kind": "material",
+          "label": "Inlet",
+          "role": "",
+          "multi": false,
+          "required": true
+        },
+        {
+          "id": "outlet",
+          "direction": "outlet",
+          "kind": "material",
+          "label": "Outlet",
+          "role": "",
+          "multi": false,
+          "required": true
+        },
+        {
+          "id": "stack",
+          "direction": "bidirectional",
+          "kind": "any",
+          "label": "Stack",
+          "role": "",
+          "multi": false,
+          "required": false
+        }
+      ]
+    },
+    {
+      "id": "5",
+      "tag": "V-101",
+      "unitOp": "flash_tank",
+      "params": {
+        "duty": {
+          "value": 0.0,
+          "siValue": 0.0,
+          "unit": "W",
+          "state": "user_specified"
+        },
+        "pressure": {
+          "value": 150000.0,
+          "siValue": 150000.0,
+          "unit": "Pa",
+          "state": "user_specified"
+        },
+        "temperature": {
+          "value": null,
+          "siValue": null,
+          "unit": "K",
+          "state": "empty"
+        }
+      },
+      "ports": [
+        {
+          "id": "vapour",
+          "direction": "outlet",
+          "kind": "material",
+          "label": "Vapour",
+          "role": "",
+          "multi": false,
+          "required": true
+        },
+        {
+          "id": "liquid",
+          "direction": "outlet",
+          "kind": "material",
+          "label": "Liquid",
+          "role": "",
+          "multi": false,
+          "required": true
+        },
+        {
+          "id": "feed",
+          "direction": "inlet",
+          "kind": "material",
+          "label": "Feed",
+          "role": "",
+          "multi": false,
+          "required": true
+        },
+        {
+          "id": "p3",
+          "direction": "bidirectional",
+          "kind": "any",
+          "role": "",
+          "multi": false,
+          "required": false
+        },
+        {
+          "id": "p4",
+          "direction": "bidirectional",
+          "kind": "any",
+          "role": "",
+          "multi": false,
+          "required": false
+        },
+        {
+          "id": "p5",
+          "direction": "bidirectional",
+          "kind": "any",
+          "role": "",
+          "multi": false,
+          "required": false
+        }
+      ]
+    },
+    {
+      "id": "6",
+      "tag": "Vapour",
+      "unitOp": "sink",
+      "params": {},
+      "ports": [
+        {
+          "id": "in",
+          "direction": "inlet",
+          "kind": "material",
+          "label": "Product",
+          "role": "",
+          "multi": false,
+          "required": true
+        }
+      ]
+    },
+    {
+      "id": "7",
+      "tag": "Liquid",
+      "unitOp": "sink",
+      "params": {},
+      "ports": [
+        {
+          "id": "in",
+          "direction": "inlet",
+          "kind": "material",
+          "label": "Product",
+          "role": "",
+          "multi": false,
+          "required": true
+        }
+      ]
+    }
+  ],
+  "streams": [
+    {
+      "id": "8",
+      "name": "1",
+      "role": "material",
+      "from": {
+        "block": "2",
+        "port": "out"
+      },
+      "to": {
+        "block": "3",
+        "port": "suction"
+      },
+      "spec": {
+        "temperature": {
+          "value": 298.15,
+          "siValue": 298.15,
+          "unit": "K",
+          "state": "user_specified"
+        },
+        "pressure": {
+          "value": 101325.0,
+          "siValue": 101325.0,
+          "unit": "Pa",
+          "state": "user_specified"
+        },
+        "massFlow": {
+          "value": 0.2777777777777778,
+          "siValue": 0.2777777777777778,
+          "unit": "kg/s",
+          "state": "user_specified"
+        },
+        "composition": {
+          "ethanol": {
+            "value": 0.3,
+            "siValue": 0.3,
+            "unit": "-",
+            "state": "user_specified"
+          },
+          "water": {
+            "value": 0.7,
+            "siValue": 0.7,
+            "unit": "-",
+            "state": "user_specified"
+          }
+        },
+        "basis": "mole"
+      }
+    },
+    {
+      "id": "9",
+      "name": "2",
+      "role": "material",
+      "from": {
+        "block": "3",
+        "port": "discharge"
+      },
+      "to": {
+        "block": "4",
+        "port": "inlet"
+      },
+      "spec": {}
+    },
+    {
+      "id": "10",
+      "name": "3",
+      "role": "material",
+      "from": {
+        "block": "4",
+        "port": "outlet"
+      },
+      "to": {
+        "block": "5",
+        "port": "feed"
+      },
+      "spec": {}
+    },
+    {
+      "id": "11",
+      "name": "4",
+      "role": "material",
+      "from": {
+        "block": "5",
+        "port": "vapour"
+      },
+      "to": {
+        "block": "6",
+        "port": "in"
+      },
+      "spec": {}
+    },
+    {
+      "id": "12",
+      "name": "5",
+      "role": "material",
+      "from": {
+        "block": "5",
+        "port": "liquid"
+      },
+      "to": {
+        "block": "7",
+        "port": "in"
+      },
+      "spec": {}
+    }
+  ]
+}

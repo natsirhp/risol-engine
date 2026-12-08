@@ -1,0 +1,87 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://risol.invalid/schema/flowdraft-model.v1.schema.json",
+  "title": "flowdraft-model v1 (what FlowDraft exports today; see app/docs/flowsheet-model.md)",
+  "type": "object",
+  "required": ["format", "version", "units", "components", "blocks", "streams"],
+  "properties": {
+    "format": { "const": "flowdraft-model" },
+    "version": { "const": 1 },
+    "units": { "const": "SI" },
+    "components": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "name"],
+        "properties": { "id": { "type": "string", "minLength": 1 }, "name": { "type": "string" }, "cas": { "type": "string" } }
+      }
+    },
+    "blocks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "tag", "kind", "params", "ports"],
+        "properties": {
+          "id": { "type": "string" },
+          "tag": { "type": "string" },
+          "kind": { "enum": ["source", "sink", "mixer", "splitter", "flash", "heater", "cooler", "heat_exchanger", "pump", "compressor", "expander", "valve", "column", "reactor", "recycle", "adjust", "generic"] },
+          "params": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "object",
+              "required": ["value", "unit", "spec"],
+              "properties": { "value": { "type": ["number", "null"] }, "unit": { "type": "string" }, "spec": { "type": "boolean" }, "text": { "type": "string" } }
+            }
+          },
+          "ports": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["id", "direction", "kind"],
+              "properties": {
+                "id": { "type": "string" },
+                "direction": { "enum": ["inlet", "outlet", "bidirectional"] },
+                "kind": { "enum": ["material", "energy", "signal", "any"] },
+                "label": { "type": "string" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "streams": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "role", "from", "to", "specs"],
+        "properties": {
+          "id": { "type": "string" },
+          "name": { "type": "string" },
+          "role": { "enum": ["material", "energy", "signal"] },
+          "from": { "oneOf": [{ "type": "null" }, { "$ref": "#/definitions/end" }] },
+          "to": { "oneOf": [{ "type": "null" }, { "$ref": "#/definitions/end" }] },
+          "specs": {
+            "type": "object",
+            "properties": {
+              "T": { "type": "number", "exclusiveMinimum": 0 },
+              "P": { "type": "number", "exclusiveMinimum": 0 },
+              "flow_molar": { "type": "number", "minimum": 0 },
+              "flow_mass": { "type": "number", "minimum": 0 },
+              "vapour_fraction": { "type": "number", "minimum": 0, "maximum": 1 },
+              "composition": { "type": "object", "additionalProperties": { "type": "number", "minimum": 0, "maximum": 1 } },
+              "basis": { "enum": ["mole", "mass"] }
+            },
+            "additionalProperties": false
+          }
+        }
+      }
+    }
+  },
+  "definitions": {
+    "end": {
+      "type": "object",
+      "required": ["block", "port"],
+      "properties": { "block": { "type": "string" }, "port": { "type": ["string", "null"] } }
+    }
+  }
+}

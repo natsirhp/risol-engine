@@ -1,0 +1,130 @@
+{
+  "format": "flowdraft-results",
+  "version": 1,
+  "status": "warning",
+  "messages": [
+    {
+      "level": "warning",
+      "text": "package suitability = polar components (water) is outside the correlation range (Peng-Robinson with ChemSep kij; results are approximate)"
+    },
+    {
+      "level": "info",
+      "text": "stream 4: flow is zero or negative",
+      "target": "11"
+    }
+  ],
+  "streams": {
+    "8": {
+      "T": 298.15,
+      "P": 101325.0,
+      "flow_molar": 10.509454111544791,
+      "flow_mass": 0.2777777777777778,
+      "vapour_fraction": 0.0,
+      "composition": {
+        "water": 0.7,
+        "ethanol": 0.3
+      },
+      "enthalpy_molar": -42001.13711641613,
+      "enthalpy_flow": -441409.02315767604,
+      "entropy_molar": -115.20909475138559,
+      "molecular_weight": 26.431227999999997,
+      "phases": "liquid",
+      "density_liquid": 895.6542140054835,
+      "status": "approximate"
+    },
+    "9": {
+      "T": 298.2427005375716,
+      "P": 601325.0,
+      "flow_molar": 10.509454111544791,
+      "flow_mass": 0.2777777777777778,
+      "vapour_fraction": 0.0,
+      "composition": {
+        "water": 0.7,
+        "ethanol": 0.3
+      },
+      "enthalpy_molar": -41981.46343164905,
+      "enthalpy_flow": -441202.26347041136,
+      "entropy_molar": -115.19259922047317,
+      "molecular_weight": 26.431227999999997,
+      "phases": "liquid",
+      "density_liquid": 895.7131934840494,
+      "status": "approximate"
+    },
+    "10": {
+      "T": 353.15,
+      "P": 601325.0,
+      "flow_molar": 10.509454111544791,
+      "flow_mass": 0.2777777777777778,
+      "vapour_fraction": 0.0,
+      "composition": {
+        "water": 0.7,
+        "ethanol": 0.3
+      },
+      "enthalpy_molar": -36405.17295809248,
+      "enthalpy_flow": -382598.4946259243,
+      "entropy_molar": -98.04210851599036,
+      "molecular_weight": 26.431227999999997,
+      "phases": "liquid",
+      "density_liquid": 841.3136648528741,
+      "status": "approximate"
+    },
+    "11": {
+      "T": 353.22188132246686,
+      "P": 150000.0,
+      "flow_molar": 0.0,
+      "flow_mass": 0.0,
+      "vapour_fraction": 0.0,
+      "status": "approximate"
+    },
+    "12": {
+      "T": 353.22188132246686,
+      "P": 150000.0,
+      "flow_molar": 10.509454111544791,
+      "flow_mass": 0.2777777777777778,
+      "vapour_fraction": 0.0,
+      "composition": {
+        "water": 0.7,
+        "ethanol": 0.3
+      },
+      "enthalpy_molar": -36405.17295809249,
+      "enthalpy_flow": -382598.49462592433,
+      "entropy_molar": -98.00195494793972,
+      "molecular_weight": 26.431227999999997,
+      "phases": "liquid",
+      "density_liquid": 841.0083298627161,
+      "status": "approximate"
+    }
+  },
+  "blocks": {
+    "2": {
+      "status": "approximate"
+    },
+    "3": {
+      "power": 206.75968726481247,
+      "hydraulic_power": 155.06976544860936,
+      "efficiency": 0.75,
+      "outlet_temperature": 298.2427005375716,
+      "status": "approximate"
+    },
+    "4": {
+      "duty": 58603.76884448709,
+      "outlet_temperature": 353.15,
+      "status": "approximate"
+    },
+    "5": {
+      "duty": -5.820766091346741e-11,
+      "temperature": 353.22188132246686,
+      "pressure": 150000.0,
+      "vapour_fraction": 0.0,
+      "status": "approximate: single phase liquid: the vapour outlet has zero flow"
+    },
+    "7": {
+      "molar_flow_in": 10.509454111544791,
+      "status": "approximate"
+    },
+    "6": {
+      "molar_flow_in": 0.0,
+      "status": "approximate"
+    }
+  }
+}

@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+*.tmp
+validation/out/
+contract/*2phase*
+tests/smoke_thermo.py
