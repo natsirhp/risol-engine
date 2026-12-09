@@ -38,13 +38,17 @@ class Component:
     zc: float | None
     tb: float | None
     zra: float | None  # Rackett Z_RA, for the Peneloux shift
-    dipole: float
+    dipole: float  # debye; 0.0 when SimData has no value (see dipole_known)
     family: str
     methods: str
     hf_ig: float | None = None  # J/mol, ideal gas enthalpy of formation at 298.15 K
     s_ig: float | None = None   # J/(mol*K), ideal gas entropy at 298.15 K
     # R26: a pseudo-component's ideal-gas Cp = A + B*T + C*T^2 [J/(mol K)] (Kesler-Lee, SimData pseudo_cp_ig); None = from CAS
     cp_ig_abc: tuple[float, float, float] | None = None
+    # R29: False when neither components.csv nor supplement.csv has a dipole moment for this component
+    dipole_known: bool = True
+    # R29: the common name an engineer knows the component by (components/common_names.csv), else the SimData name
+    display_name: str = ""
 
 
 def _f(v: str) -> float | None:
@@ -61,6 +65,22 @@ def _f(v: str) -> float | None:
 def _component_tables():
     base = root() / "components"
     rows = list(csv.DictReader(open(base / "components.csv", encoding="utf-8")))
+    # R29: values for cells components.csv leaves blank (NIST, or Joback proven on relatives), one row per value
+    sup_path = base / "supplement.csv"
+    if sup_path.exists():
+        sup = {(s["id"], s["property"]): s["value"] for s in csv.DictReader(open(sup_path, encoding="utf-8"))}
+        for r in rows:
+            for prop in ("dipole_debye", "hf_ig_j_per_mol", "s_ig_j_per_mol_k"):
+                if not (r.get(prop) or "").strip() and (r["id"], prop) in sup:
+                    r[prop] = sup[(r["id"], prop)]
+    display: dict[str, str] = {}
+    extra_alias: list[tuple[str, str]] = []
+    cn_path = base / "common_names.csv"
+    if cn_path.exists():
+        for n in csv.DictReader(open(cn_path, encoding="utf-8")):
+            if n["kind"] == "display":
+                display[n["id"]] = n["name"]
+            extra_alias.append((n["name"].strip().lower(), n["id"]))
     comps: dict[str, Component] = {}
     for r in rows:
         comps[r["id"]] = Component(
@@ -76,6 +96,8 @@ def _component_tables():
             tb=_f(r["tb_k"]),
             zra=_f(r["rackett_zra"]),
             dipole=_f(r["dipole_debye"]) or 0.0,
+            dipole_known=_f(r["dipole_debye"]) is not None,
+            display_name=display.get(r["id"], r["name"]),
             family=r["family"],
             methods=r["methods"],
             hf_ig=_f(r.get("hf_ig_j_per_mol", "")),
@@ -84,6 +106,8 @@ def _component_tables():
     alias: dict[str, str] = {}
     for r in csv.DictReader(open(base / "aliases.csv", encoding="utf-8")):
         alias.setdefault(r["alias"].strip().lower(), r["id"])
+    for a, cid in extra_alias:
+        alias.setdefault(a, cid)
     for c in comps.values():
         alias.setdefault(c.id.lower(), c.id)
         alias.setdefault(c.cas, c.id)
@@ -149,7 +173,10 @@ def find_component(ident: str) -> Component:
     for k in variants:
         if k in alias:
             return comps[alias[k]]
-    raise KeyError(f"Component \"{ident}\" is not in the SimData component library (components/components.csv).")
+    import difflib  # R29: suggest the nearest SimData names
+    near = difflib.get_close_matches(key, list(alias), n=3, cutoff=0.75)
+    hint = (" Did you mean " + ", ".join(sorted({comps[alias[n]].display_name or comps[alias[n]].name for n in near})) + "?") if near else ""
+    raise KeyError(f"Component \"{ident}\" is not in the SimData component library (components/components.csv).{hint}")
 
 
 @functools.lru_cache(maxsize=1)

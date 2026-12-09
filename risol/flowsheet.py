@@ -187,13 +187,18 @@ class Engine:
             self.warn("W-RANGE", "environment", "constants", m, "SimData")
         self.ctx = B.Ctx(pp, [c.get("id") for c in self.model.components], reaction_sets=self.model.reaction_sets)
         # Mixed polar systems: cubic EOS with kij = 0 is a screening model (spec §10.6: activity models for polar systems).
-        polar = [c.id for c in comps if c.dipole >= 1.5 or c.family in ("water",)]
+        # R29: a component with no dipole in SimData is judged by its family (alcohols, amines, glycols, acids, ...)
+        polar_families = ("water", "alcohol", "amine", "glycol", "acid", "ketone", "ester", "oxygenate", "nitrogen", "base")
+        polar = [c.id for c in comps if c.dipole >= 1.5 or c.family == "water" or (not c.dipole_known and c.family in polar_families)]
         if polar and len(comps) > 1 and pp.code in ("PR", "SRK"):
             self.warn("W-RANGE", "environment", "package suitability", f"polar components ({', '.join(polar)})", f"{pp.package_name} with ChemSep kij; results are approximate")
         for k in simdata.known_issues():
             if k.kind == "costald_density" and k.subject in {c.cas for c in comps}:
                 name = next(c.id for c in comps if c.cas == k.subject)
-                self.warn("E-KNOWNISSUE", name, k.id, k.workaround)
+                # R31: a plain note, no SimData issue ids ("KI-2: same as KI-1" means nothing to a user)
+                self.warn("E-KNOWNISSUE", name, k.id, k.workaround,
+                          message=f"{name}: the data library's standard liquid density is not reliable for this component; "
+                                  "RiSol uses the equation-of-state density at the stream conditions instead.")
         return True
 
     # -- the check (risol check): components, package, connections and degrees of freedom, no solving -----
